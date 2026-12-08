@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificação de Segurança | Acesso</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Google tag (gtag.js) - SUBSTITUA PELO SEU ID DO GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #e2e8f0 0%, #f8fafc 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08);
+      padding: 32px 28px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      color: #065f46;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.2px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .verify-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      user-select: none;
+    }
+
+    .verify-box:hover { border-color: #94a3b8; }
+
+    .verify-box.verified {
+      border-color: var(--accent);
+      background: #f0fdf4;
+      cursor: default;
+    }
+
+    .verify-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .checkbox-ui {
+      width: 26px;
+      height: 26px;
+      border: 2px solid #94a3b8;
+      border-radius: 6px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .verify-box.loading .checkbox-ui {
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .spinner {
+      width: 22px;
+      height: 22px;
+      border: 3px solid #cbd5e1;
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .verify-box.loading .spinner { display: block; }
+
+    .checkmark {
+      display: none;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .verify-box.verified .checkbox-ui {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .verify-box.verified .checkmark { display: block; }
+
+    .verify-text {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .shield-tag {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.2;
+    }
+
+    .btn-cta {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: #94a3b8;
+      cursor: not-allowed;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-cta.active {
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.5);
+    }
+
+    .btn-cta.active:hover { background: var(--accent-hover); }
+    .btn-cta.active:active { transform: scale(0.99); }
+
+    .status-msg {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 14px;
+      min-height: 18px;
+    }
+
+    .footer-note {
+      max-width: 440px;
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <div class="badge">
+      <span class="dot"></span>
+      Verificação de Segurança
+    </div>
+
+    <h1>Confirme que você é humano</h1>
+    <p class="subtitle">
+      Marque a caixa abaixo para liberar o acesso ao portal de atendimento.
+    </p>
+
+    <div id="verifyBox" class="verify-box" role="button" tabindex="0" aria-label="Confirmar que não sou um robô">
+      <div class="verify-left">
+        <div class="checkbox-ui">
+          <div class="spinner"></div>
+          <span class="checkmark">✓</span>
+        </div>
+        <span id="verifyText" class="verify-text">Não sou um robô</span>
+      </div>
+      <div class="shield-tag">
+        Proteção<br>Anti-Bot
+      </div>
+    </div>
+
+    <button id="ctaBtn" class="btn-cta" disabled>
+      Continuar para o Portal →
+    </button>
+
+    <div id="statusMsg" class="status-msg">
+      Aguardando confirmação para continuar.
+    </div>
+  </main>
+
+  <footer class="footer-note">
+    Plataforma privada de atendimento online — ambiente protegido.
+  </footer>
+
+  <script>
+    const verifyBox = document.getElementById('verifyBox');
+    const verifyText = document.getElementById('verifyText');
+    const ctaBtn = document.getElementById('ctaBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    let isVerified = false;
+    let isLoading = false;
+
+    function triggerVerify() {
+      if (isVerified || isLoading) return;
+      isLoading = true;
+      verifyBox.classList.add('loading');
+      verifyText.textContent = 'Verificando...';
+      statusMsg.textContent = 'Validando conexão segura...';
+
+      setTimeout(() => {
+        isLoading = false;
+        isVerified = true;
+        verifyBox.classList.remove('loading');
+        verifyBox.classList.add('verified');
+        verifyText.textContent = 'Confirmado com sucesso';
+        statusMsg.textContent = 'Acesso liberado. Clique no botão acima para prosseguir.';
+        ctaBtn.disabled = false;
+        ctaBtn.classList.add('active');
+      }, 550);
+    }
+
+    verifyBox.addEventListener('click', triggerVerify);
+    verifyBox.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerVerify();
+      }
+    });
+
+    ctaBtn.addEventListener('click', () => {
+      if (!isVerified) return;
+
+      const destinoBase = 'https://crcbrasil.com.br/servicos/mais-solicitadas/nascimento/';
+      const paramsAtuais = window.location.search;
+      const urlFinal = paramsAtuais ? destinoBase + paramsAtuais : destinoBase;
+
+      if (typeof gtag === 'function') {
+        gtag('event', 'click_cta', {
+          cta_name: 'acessar_portal',
+          destination_url: urlFinal
+        });
+      }
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'click_cta',
+        cta_name: 'acessar_portal',
+        destination_url: urlFinal
+      });
+
+      ctaBtn.textContent = 'Redirecionando...';
+
+      setTimeout(() => {
+        window.location.href = urlFinal;
+      }, 200);
+    });
+  </script>
+</body>
+</html>
