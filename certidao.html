@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Verificação de Acesso | Portal de Solicitação</title>
+  <title>Verificação de Segurança | Acesso</title>
   <meta name="robots" content="noindex, nofollow">
 
   <!-- Google tag (gtag.js) - SUBSTITUA PELO SEU ID DO GA4 -->
@@ -87,7 +87,6 @@
       line-height: 1.5;
     }
 
-    /* Caixa de confirmação humana */
     .verify-box {
       display: flex;
       align-items: center;
@@ -226,7 +225,7 @@
 
     <h1>Confirme que você é humano</h1>
     <p class="subtitle">
-      Marque a caixa abaixo para liberar o acesso à solicitação de 2ª via da Certidão de Nascimento.
+      Marque a caixa abaixo para liberar o acesso ao portal de atendimento.
     </p>
 
     <div id="verifyBox" class="verify-box" role="button" tabindex="0" aria-label="Confirmar que não sou um robô">
@@ -243,7 +242,7 @@
     </div>
 
     <button id="ctaBtn" class="btn-cta" disabled>
-      Acessar Portal de Solicitação →
+      Continuar para o Portal →
     </button>
 
     <div id="statusMsg" class="status-msg">
@@ -252,7 +251,7 @@
   </main>
 
   <footer class="footer-note">
-    Plataforma privada de assessoria e intermediação documental — sem vínculo com órgãos públicos ou cartórios oficiais.
+    Plataforma privada de atendimento online — ambiente protegido.
   </footer>
 
   <script>
@@ -298,10 +297,9 @@
       const paramsAtuais = window.location.search;
       const urlFinal = paramsAtuais ? destinoBase + paramsAtuais : destinoBase;
 
-      // Disparo GA4 + dataLayer
       if (typeof gtag === 'function') {
         gtag('event', 'click_cta', {
-          cta_name: 'acessar_portal_certidao',
+          cta_name: 'acessar_portal',
           destination_url: urlFinal
         });
       }
@@ -309,7 +307,7 @@
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: 'click_cta',
-        cta_name: 'acessar_portal_certidao',
+        cta_name: 'acessar_portal',
         destination_url: urlFinal
       });
 
