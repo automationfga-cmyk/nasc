@@ -6,13 +6,15 @@
   <title>Verificação de Segurança | Acesso</title>
   <meta name="robots" content="noindex, nofollow">
 
-  <!-- Google tag (gtag.js) - SUBSTITUA PELO SEU ID DO GA4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <!-- Google tag (gtag.js) - Google Ads + GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18458812450"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX');
+    gtag('config', 'AW-18458812450');
+    // Se usar GA4, substitua abaixo pelo seu ID real e descomente:
+    // gtag('config', 'G-XXXXXXXXXX');
   </script>
 
   <style>
@@ -266,6 +268,17 @@
     function triggerVerify() {
       if (isVerified || isLoading) return;
       isLoading = true;
+
+      // Disparo da conversão do Google Ads ao clicar na verificação
+      if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+          'send_to': 'AW-18458812450/tr3rCMX-4ccdEKLA7OFE',
+          'value': 1.0,
+          'currency': 'BRL',
+          'transaction_id': ''
+        });
+      }
+
       verifyBox.classList.add('loading');
       verifyText.textContent = 'Verificando...';
       statusMsg.textContent = 'Validando conexão segura...';
