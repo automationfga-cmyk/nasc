@@ -269,7 +269,6 @@
       isLoading = true;
 
       if (typeof gtag === 'function') {
-        // Conversão Google Ads
         gtag('event', 'conversion', {
           'send_to': 'AW-18458812450/tr3rCMX-4ccdEKLA7OFE',
           'value': 1.0,
@@ -277,7 +276,6 @@
           'transaction_id': ''
         });
 
-        // Evento GA4 ao confirmar humano
         gtag('event', 'confirmacao_humano', {
           'send_to': 'G-XDK4TSM3JW',
           'event_category': 'verificacao',
@@ -314,4 +312,30 @@
 
       const destinoBase = 'https://crcbrasil.com.br/servicos/mais-solicitadas/nascimento/';
       const paramsAtuais = window.location.search;
-      const url
+      const urlFinal = paramsAtuais ? destinoBase + paramsAtuais : destinoBase;
+
+      if (typeof gtag === 'function') {
+        gtag('event', 'click_cta_confirmado', {
+          'send_to': 'G-XDK4TSM3JW',
+          'cta_name': 'continuar_para_portal',
+          'destination_url': urlFinal,
+          'transport_type': 'beacon'
+        });
+      }
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        'event': 'click_cta_confirmado',
+        'cta_name': 'continuar_para_portal',
+        'destination_url': urlFinal
+      });
+
+      ctaBtn.textContent = 'Redirecionando...';
+
+      setTimeout(() => {
+        window.location.href = urlFinal;
+      }, 250);
+    });
+  </script>
+</body>
+</html> 
