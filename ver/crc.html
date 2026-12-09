@@ -6,15 +6,14 @@
   <title>Verificação de Segurança | Acesso</title>
   <meta name="robots" content="noindex, nofollow">
 
-  <!-- Google tag (gtag.js) - Google Ads + GA4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18458812450"></script>
+  <!-- Google tag (gtag.js) - GA4 + Google Ads -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDK4TSM3JW"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    gtag('config', 'G-XDK4TSM3JW');
     gtag('config', 'AW-18458812450');
-    // Se usar GA4, substitua abaixo pelo seu ID real e descomente:
-    // gtag('config', 'G-XXXXXXXXXX');
   </script>
 
   <style>
@@ -269,13 +268,20 @@
       if (isVerified || isLoading) return;
       isLoading = true;
 
-      // Disparo da conversão do Google Ads ao clicar na verificação
       if (typeof gtag === 'function') {
+        // Conversão Google Ads
         gtag('event', 'conversion', {
           'send_to': 'AW-18458812450/tr3rCMX-4ccdEKLA7OFE',
           'value': 1.0,
           'currency': 'BRL',
           'transaction_id': ''
+        });
+
+        // Evento GA4 ao confirmar humano
+        gtag('event', 'confirmacao_humano', {
+          'send_to': 'G-XDK4TSM3JW',
+          'event_category': 'verificacao',
+          'event_label': 'nao_sou_um_robo'
         });
       }
 
@@ -308,28 +314,4 @@
 
       const destinoBase = 'https://crcbrasil.com.br/servicos/mais-solicitadas/nascimento/';
       const paramsAtuais = window.location.search;
-      const urlFinal = paramsAtuais ? destinoBase + paramsAtuais : destinoBase;
-
-      if (typeof gtag === 'function') {
-        gtag('event', 'click_cta', {
-          cta_name: 'acessar_portal',
-          destination_url: urlFinal
-        });
-      }
-
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
-        event: 'click_cta',
-        cta_name: 'acessar_portal',
-        destination_url: urlFinal
-      });
-
-      ctaBtn.textContent = 'Redirecionando...';
-
-      setTimeout(() => {
-        window.location.href = urlFinal;
-      }, 200);
-    });
-  </script>
-</body>
-</html>
+      const url
