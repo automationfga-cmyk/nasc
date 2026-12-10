@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Acesso Seguro — CRC Brasil</title>
+  <title>Acesso Seguro — 2ª Via de Nascimento</title>
 
   <!-- Google tag (gtag.js) - GA4 + Google Ads -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDK4TSM3JW"></script>
@@ -168,7 +168,7 @@
   <main class="card">
     <div class="badge">Conexão Criptografada</div>
     <h1>Acesso Liberado ao Portal</h1>
-    <p class="subtitle">Clique no botão abaixo para prosseguir com segurança para o atendimento.</p>
+    <p class="subtitle">Clique no botão abaixo para prosseguir com segurança para a solicitação.</p>
 
     <div id="statusBox" class="status-box">
       <div class="spinner"></div>
@@ -203,7 +203,7 @@
     ctaBtn.addEventListener('click', () => {
       if (!isReady) return;
 
-      const urlObj = new URL('https://crcbrasil.com.br/');
+      const urlObj = new URL('https://crcbrasil.com.br/servicos/mais-solicitadas/nascimento/');
       const paramsAtuais = new URLSearchParams(window.location.search);
       paramsAtuais.forEach((value, key) => {
         urlObj.searchParams.set(key, value);
@@ -220,7 +220,7 @@
         // Evento personalizado no GA4
         gtag('event', 'click_cta_confirmado', {
           'send_to': 'G-XDK4TSM3JW',
-          'cta_name': 'continuar_para_crc',
+          'cta_name': 'continuar_para_crc_nascimento',
           'destination_url': urlFinal,
           'transport_type': 'beacon'
         });
@@ -229,7 +229,7 @@
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         'event': 'click_cta_confirmado',
-        'cta_name': 'continuar_para_crc',
+        'cta_name': 'continuar_para_crc_nascimento',
         'destination_url': urlFinal
       });
 
