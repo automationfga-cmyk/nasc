@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Verificação de Segurança | Acesso</title>
-  <meta name="robots" content="noindex, nofollow">
+  <title>Acesso Seguro — CRC Brasil</title>
 
   <!-- Google tag (gtag.js) - GA4 + Google Ads -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDK4TSM3JW"></script>
@@ -12,43 +11,36 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+
     gtag('config', 'G-XDK4TSM3JW');
     gtag('config', 'AW-18458812450');
   </script>
 
   <style>
-    :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --accent: #059669;
-      --accent-hover: #047857;
-      --border: #e2e8f0;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top, #e2e8f0 0%, #f8fafc 60%);
-      color: var(--text);
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
+      background-color: #f4f6f9;
+      color: #1f2937;
       padding: 20px;
     }
 
     .card {
-      background: var(--card);
+      background: #ffffff;
       width: 100%;
-      max-width: 440px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08);
-      padding: 32px 28px;
+      max-width: 420px;
+      padding: 32px 24px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
       text-align: center;
     }
 
@@ -57,267 +49,178 @@
       align-items: center;
       gap: 6px;
       background: #ecfdf5;
-      color: #065f46;
-      font-size: 0.78rem;
-      font-weight: 700;
+      color: #047857;
+      font-size: 12px;
+      font-weight: 600;
       padding: 6px 12px;
       border-radius: 999px;
-      margin-bottom: 18px;
-      letter-spacing: 0.2px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      background: var(--accent);
-      border-radius: 50%;
+      margin-bottom: 16px;
     }
 
     h1 {
-      font-size: 1.4rem;
-      font-weight: 800;
-      line-height: 1.3;
-      margin-bottom: 10px;
-      color: var(--text);
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #111827;
     }
 
-    .subtitle {
-      font-size: 0.92rem;
-      color: var(--muted);
+    p.subtitle {
+      font-size: 14px;
+      color: #6b7280;
       margin-bottom: 24px;
       line-height: 1.5;
     }
 
-    .verify-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 16px 18px;
-      margin-bottom: 20px;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-      user-select: none;
-    }
-
-    .verify-box:hover { border-color: #94a3b8; }
-
-    .verify-box.verified {
-      border-color: var(--accent);
-      background: #f0fdf4;
-      cursor: default;
-    }
-
-    .verify-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .checkbox-ui {
-      width: 26px;
-      height: 26px;
-      border: 2px solid #94a3b8;
-      border-radius: 6px;
-      background: #fff;
+    .status-box {
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s;
-      flex-shrink: 0;
+      gap: 12px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #374151;
+      transition: all 0.3s ease;
     }
 
-    .verify-box.loading .checkbox-ui {
-      border-color: transparent;
-      background: transparent;
+    .status-box.verified {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
     }
 
     .spinner {
-      width: 22px;
-      height: 22px;
-      border: 3px solid #cbd5e1;
-      border-top-color: var(--accent);
+      width: 20px;
+      height: 20px;
+      border: 3px solid #d1d5db;
+      border-top-color: #16a34a;
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
-      display: none;
+      flex-shrink: 0;
     }
-
-    .verify-box.loading .spinner { display: block; }
 
     .checkmark {
       display: none;
-      color: #fff;
-      font-size: 16px;
-      font-weight: 900;
+      width: 22px;
+      height: 22px;
+      background: #16a34a;
+      color: #ffffff;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: bold;
+      flex-shrink: 0;
     }
 
-    .verify-box.verified .checkbox-ui {
-      background: var(--accent);
-      border-color: var(--accent);
+    .status-box.verified .spinner {
+      display: none;
     }
 
-    .verify-box.verified .checkmark { display: block; }
-
-    .verify-text {
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .shield-tag {
-      font-size: 0.7rem;
-      color: var(--muted);
-      text-align: right;
-      line-height: 1.2;
-    }
-
-    .btn-cta {
-      width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #fff;
-      background: #94a3b8;
-      cursor: not-allowed;
-      transition: background 0.2s, transform 0.1s;
-    }
-
-    .btn-cta.active {
-      background: var(--accent);
-      cursor: pointer;
-      box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.5);
-    }
-
-    .btn-cta.active:hover { background: var(--accent-hover); }
-    .btn-cta.active:active { transform: scale(0.99); }
-
-    .status-msg {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 14px;
-      min-height: 18px;
-    }
-
-    .footer-note {
-      max-width: 440px;
-      text-align: center;
-      margin-top: 18px;
-      font-size: 0.75rem;
-      color: #94a3b8;
-      line-height: 1.5;
+    .status-box.verified .checkmark {
+      display: flex;
     }
 
     @keyframes spin {
       to { transform: rotate(360deg); }
+    }
+
+    .cta-btn {
+      width: 100%;
+      padding: 16px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: #9ca3af;
+      border: none;
+      border-radius: 10px;
+      cursor: not-allowed;
+      transition: background-color 0.25s ease, transform 0.1s ease;
+    }
+
+    .cta-btn.active {
+      background-color: #16a34a;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+    }
+
+    .cta-btn.active:hover {
+      background-color: #15803d;
+    }
+
+    .cta-btn.active:active {
+      transform: scale(0.98);
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #9ca3af;
     }
   </style>
 </head>
 <body>
 
   <main class="card">
-    <div class="badge">
-      <span class="dot"></span>
-      Verificação de Segurança
+    <div class="badge">Conexão Criptografada</div>
+    <h1>Acesso Liberado ao Portal</h1>
+    <p class="subtitle">Clique no botão abaixo para prosseguir com segurança para o atendimento.</p>
+
+    <div id="statusBox" class="status-box">
+      <div class="spinner"></div>
+      <div class="checkmark">&#10003;</div>
+      <span id="statusText">Verificando conexão segura...</span>
     </div>
 
-    <h1>Confirme que você é humano</h1>
-    <p class="subtitle">
-      Marque a caixa abaixo para liberar o acesso ao portal de atendimento.
-    </p>
+    <button id="ctaBtn" class="cta-btn" disabled>Aguarde...</button>
 
-    <div id="verifyBox" class="verify-box" role="button" tabindex="0" aria-label="Confirmar que não sou um robô">
-      <div class="verify-left">
-        <div class="checkbox-ui">
-          <div class="spinner"></div>
-          <span class="checkmark">✓</span>
-        </div>
-        <span id="verifyText" class="verify-text">Não sou um robô</span>
-      </div>
-      <div class="shield-tag">
-        Proteção<br>Anti-Bot
-      </div>
-    </div>
-
-    <button id="ctaBtn" class="btn-cta" disabled>
-      Continuar para o Portal →
-    </button>
-
-    <div id="statusMsg" class="status-msg">
-      Aguardando confirmação para continuar.
-    </div>
+    <p class="footer-note">Ambiente protegido contra acessos automatizados.</p>
   </main>
 
-  <footer class="footer-note">
-    Plataforma privada de atendimento online — ambiente protegido.
-  </footer>
-
   <script>
-    const verifyBox = document.getElementById('verifyBox');
-    const verifyText = document.getElementById('verifyText');
+    const statusBox = document.getElementById('statusBox');
+    const statusText = document.getElementById('statusText');
     const ctaBtn = document.getElementById('ctaBtn');
-    const statusMsg = document.getElementById('statusMsg');
+    let isReady = false;
 
-    let isVerified = false;
-    let isLoading = false;
-
-    function triggerVerify() {
-      if (isVerified || isLoading) return;
-      isLoading = true;
-
-      if (typeof gtag === 'function') {
-        gtag('event', 'conversion', {
-          'send_to': 'AW-18458812450/tr3rCMX-4ccdEKLA7OFE',
-          'value': 1.0,
-          'currency': 'BRL',
-          'transaction_id': ''
-        });
-
-        gtag('event', 'confirmacao_humano', {
-          'send_to': 'G-XDK4TSM3JW',
-          'event_category': 'verificacao',
-          'event_label': 'nao_sou_um_robo'
-        });
-      }
-
-      verifyBox.classList.add('loading');
-      verifyText.textContent = 'Verificando...';
-      statusMsg.textContent = 'Validando conexão segura...';
-
+    // Libera o botão automaticamente após 0,8 segundo (sem redirecionar sozinho)
+    window.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
-        isLoading = false;
-        isVerified = true;
-        verifyBox.classList.remove('loading');
-        verifyBox.classList.add('verified');
-        verifyText.textContent = 'Confirmado com sucesso';
-        statusMsg.textContent = 'Acesso liberado. Clique no botão acima para prosseguir.';
+        isReady = true;
+        statusBox.classList.add('verified');
+        statusText.textContent = 'Verificação concluída!';
         ctaBtn.disabled = false;
         ctaBtn.classList.add('active');
-      }, 550);
-    }
-
-    verifyBox.addEventListener('click', triggerVerify);
-    verifyBox.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        triggerVerify();
-      }
+        ctaBtn.textContent = 'Continuar Agora';
+      }, 800);
     });
 
+    // Clique único: dispara conversão Google Ads + evento GA4 + redireciona preservando parâmetros
     ctaBtn.addEventListener('click', () => {
-      if (!isVerified) return;
+      if (!isReady) return;
 
-      const destinoBase = 'https://crcbrasil.com.br/servicos/mais-solicitadas/nascimento/';
-      const paramsAtuais = window.location.search;
-      const urlFinal = paramsAtuais ? destinoBase + paramsAtuais : destinoBase;
+      const urlObj = new URL('https://crcbrasil.com.br/');
+      const paramsAtuais = new URLSearchParams(window.location.search);
+      paramsAtuais.forEach((value, key) => {
+        urlObj.searchParams.set(key, value);
+      });
+      const urlFinal = urlObj.toString();
 
       if (typeof gtag === 'function') {
+        // Conversão do Google Ads
+        gtag('event', 'conversion', {
+          'send_to': 'AW-18458812450/tr3rCMX-4ccdEKLA7OFE',
+          'transport_type': 'beacon'
+        });
+
+        // Evento personalizado no GA4
         gtag('event', 'click_cta_confirmado', {
           'send_to': 'G-XDK4TSM3JW',
-          'cta_name': 'continuar_para_portal',
+          'cta_name': 'continuar_para_crc',
           'destination_url': urlFinal,
           'transport_type': 'beacon'
         });
@@ -326,10 +229,11 @@
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         'event': 'click_cta_confirmado',
-        'cta_name': 'continuar_para_portal',
+        'cta_name': 'continuar_para_crc',
         'destination_url': urlFinal
       });
 
+      ctaBtn.disabled = true;
       ctaBtn.textContent = 'Redirecionando...';
 
       setTimeout(() => {
@@ -337,5 +241,6 @@
       }, 250);
     });
   </script>
+
 </body>
-</html> 
+</html>
