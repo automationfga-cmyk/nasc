@@ -229,3 +229,18 @@
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         'event': 'click_cta_confirmado',
+        'cta_name': 'continuar_para_portal_nascimento',
+        'destination_url': urlFinal
+      });
+
+      ctaBtn.disabled = true;
+      ctaBtn.textContent = 'Redirecionando...';
+
+      setTimeout(() => {
+        window.location.href = urlFinal;
+      }, 250);
+    });
+  </script>
+
+</body>
+</html>
